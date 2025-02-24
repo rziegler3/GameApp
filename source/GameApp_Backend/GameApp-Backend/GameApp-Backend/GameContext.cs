@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using GameApp_Backend.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameApp_Backend;
 

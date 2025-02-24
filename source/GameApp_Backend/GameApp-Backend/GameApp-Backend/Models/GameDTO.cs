@@ -1,6 +1,6 @@
-﻿namespace GameApp_Backend;
+﻿namespace GameApp_Backend.Models;
 
-public class Game
+public class GameDTO
 {
 	public long Id { get; set; }
 	public string Name { get; set; }
