@@ -1,0 +1,31 @@
+﻿@page "/Games/View"
+@inject IConfiguration Configuration;
+
+<h3>View Games</h3>
+
+@if(!_isLoading)
+{
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>Picture</th>
+				<th>Name</th>
+				<th>Description</th>
+				<th>Rating</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var game in _gameDTOs)
+			{
+				<tr @key="game.Id">
+					<td style="width:200px;"><img src="@game.Base64bitStringPicture" style="height:200px;" /></td>
+					<td>@game.Name</td>
+					<td style="width:900px;">@game.Description</td>
+					<td>@game.Rating</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+
+

@@ -1,0 +1,54 @@
+﻿@page "/Games/Edit"
+@inject IConfiguration Configuration;
+@rendermode InteractiveServer
+
+<h3>Edit Games</h3>
+
+@if (!_isLoading)
+{
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>Picture</th>
+				<th>Id</th>
+				<th>Name</th>
+				<th>Description</th>
+				<th>Rating</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var game in _gameDTOs)
+			{
+				<tr @key="game.Id">
+					@if (game.Id == _editingGame && _isEditing)
+					{
+						<td><InputFile OnChange="UploadPicture" accept=".jpg,.jpeg,.png"></InputFile></td>
+						<td>@game.Id</td>
+						<td><InputText @bind-Value="_editingName"></InputText></td>
+						<td><InputText @bind-Value="_editingDescription"></InputText></td>
+						<td><InputNumber @bind-Value="_editingRating"></InputNumber></td>
+						<td>
+							<button class="btn btn-success" @onclick="() => SaveGame()">Save</button>
+							<button class="btn btn-danger" @onclick="() => CancelEditing()">Cancel</button>
+						</td>
+					}
+					else
+					{
+						<td><img src="@game.Base64bitStringPicture" style="height:50px;" /></td>
+						<td>@game.Id</td>
+						<td>@game.Name</td>
+						<td>@game.Description</td>
+						<td>@game.Rating</td>
+						<td>
+							<button class="btn btn-success" @onclick="() => EditGame(game.Id)">Edit</button>
+							<button class="btn btn-danger" @onclick="() => DeleteGame(game.Id)">Delete</button>
+						</td>
+					}
+				</tr>
+			}
+		</tbody>
+	</table>
+
+	<button class="btn btn-primary" @onclick="() => AddGame()">Add Game</button>
+}
