@@ -29,7 +29,7 @@ services:
       - gameapp_network
 
   backend:
-    image: gameapp_backend:latest
+    image: gameapp_backend:1.2.0
     restart: always
     depends_on:
       - db
@@ -55,7 +55,7 @@ services:
       - gameapp_network
 
   frontend:
-    image: gameapp_frontend:latest
+    image: gameapp_frontend:1.2.0
     restart: always
     depends_on:
       - backend

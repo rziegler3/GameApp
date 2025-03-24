@@ -5,12 +5,12 @@ docker swarm init
 
 Write-Host "Building Backend Image..."
 cd source/GameApp_Backend/GameApp-Backend
-docker build -t gameapp_backend:latest .
+docker build -t gameapp_backend:1.2.0 .
 cd ../../../
 
 Write-Host "Building Frontend Image..."
 cd source/GameApp_Frontend_V2/GameApp-Frontend
-docker build -t gameapp_frontend:latest .
+docker build -t gameapp_frontend:1.2.0 .
 cd ../../../
 
 Write-Host "Deploying Stack to Swarm..."
